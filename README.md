@@ -17,11 +17,19 @@ Local directory (exact path on this machine):
 D:\instabox.sh\dsh-tinyasr-live
 ```
 
-Open **Plugins → Add plugin** and select that directory. After the repository is published, install from Git:
+Open **Plugins → Add plugin** and select that directory. Install the published v1.0.0 commit from Git:
+
+```text
+git+https://github.com/ysnbulut/dsh-tinyasr-live.git#609fcf90a01d0e316b6a139b69acfc97b4e33d1b
+```
+
+Or add this plugin-market index in **Plugins → Discover**:
 
 ```text
 git+https://github.com/ysnbulut/dsh-tinyasr-live.git
 ```
+
+The index selects the same pinned v1.0.0 commit. A release archive is also attached to **v1.0.0** on GitHub.
 
 **Install only this one plugin.** Do not enable another TinyASR/voice-input bundle at the same time: composer microphone slots and the speech Remote are shared.
 

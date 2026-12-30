@@ -1,0 +1,53 @@
+{
+    "title":  {
+                  "en":  "Yasin Bulut DSH plugins",
+                  "tr":  "Yasin Bulut DSH eklentileri"
+              },
+    "format":  1,
+    "description":  {
+                        "en":  "Standalone plugins for DeepSeek Harness",
+                        "tr":  "DeepSeek Harness için bağımsız eklentiler"
+                    },
+    "plugins":  [
+                    {
+                        "description":  {
+                                            "en":  "Native local TinyASR streaming dictation written directly into the DSH composer draft.",
+                                            "tr":  "Yerel TinyASR akışıyla DSH taslağına doğrudan canlı dikte."
+                                        },
+                        "metadata":  {
+                                         "keywords":  [
+                                                          "tinyasr",
+                                                          "dictation",
+                                                          "speech",
+                                                          "turkish",
+                                                          "local"
+                                                      ]
+                                     },
+                        "versions":  [
+                                         {
+                                             "publishTimestamp":  1798638554,
+                                             "source":  {
+                                                            "url":  "https://github.com/ysnbulut/dsh-tinyasr-live",
+                                                            "commit":  "609fcf90a01d0e316b6a139b69acfc97b4e33d1b",
+                                                            "type":  "git"
+                                                        },
+                                             "engines":  {
+                                                             "dsh":  "^0.4.0-rc.2"
+                                                         },
+                                             "version":  "1.0.0"
+                                         }
+                                     ],
+                        "icon":  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGlueWFzci1taWMiIHgxPSIxMCIgeTE9IjUiIHgyPSIyNyIgeTI9IjI3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJGNkZERSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNzhBODQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjEzLjI1IiB5PSI0Ljc1IiB3aWR0aD0iOS41IiBoZWlnaHQ9IjE2IiByeD0iNC43NSIgZmlsbD0idXJsKCN0aW55YXNyLW1pYykiLz4KICA8cGF0aCBkPSJNOS43NSAxNy4yNXYxLjVhOC4yNSA4LjI1IDAgMCAwIDE2LjUgMHYtMS41IiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDVFQkEiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTggMjd2NC4yNU0xMy43NSAzMS4yNWg4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0NUVCQSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yOS45IDkuNzVjMS4xNSAxLjkgMS4xNSA0LjMgMCA2LjJNNi4xIDkuNzVjLTEuMTUgMS45LTEuMTUgNC4zIDAgNi4yIiBmaWxsPSJub25lIiBzdHJva2U9IiMzMkE3QTAiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
+                        "name":  "dsh-tinyasr-live",
+                        "homepage":  "https://github.com/ysnbulut/dsh-tinyasr-live#readme",
+                        "author":  "Yasin Bulut",
+                        "repository":  {
+                                           "url":  "https://github.com/ysnbulut/dsh-tinyasr-live"
+                                       },
+                        "title":  {
+                                      "en":  "TinyASR Live Dictation",
+                                      "tr":  "TinyASR Canlı Dikte"
+                                  }
+                    }
+                ]
+}

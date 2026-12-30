@@ -1,0 +1,22 @@
+- insert:
+    - id: tinyasr-live
+      name: 'dsh-tinyasr-live'
+      config:
+        providerId: tinyasr-live-local
+        idleTimeoutMs: 300000
+        maxPending: 4
+        maxDurationSeconds: 600
+        defaultPack: tr-az
+        autoDownload: true
+    - id: speech-to-text
+      name: '@deepseek-ai/dsh-experimental-speech-to-text'
+      config:
+        defaultProvider: tinyasr-live-local
+        autoOrder:
+          - tinyasr-live-local
+        language: tr
+    - id: api-speech-to-text
+      name: '@deepseek-ai/dsh-experimental-api-speech-to-text'
+      config:
+        maxAudioBytes: 20971520
+        maxDurationSeconds: 600

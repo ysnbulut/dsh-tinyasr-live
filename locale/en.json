@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TinyASR Live Dictation",
+    "description": "A dedicated TinyASR Live microphone button writes local speech directly into the empty DSH composer draft while you speak. Native TinyASR partial/commit streaming revises the plugin-owned span. Stop finalizes the text without sending it; the Turkish/Azerbaijani pack is prepared automatically.",
+    "detail": "docs/DETAIL.md"
+  }
+}

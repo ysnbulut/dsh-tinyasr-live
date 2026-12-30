@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TinyASR Canlı Dikte",
+    "description": "Ayrı TinyASR Live mikrofon düğmesi, konuştuğunuz sırada yerel sesi doğrudan boş DSH composer taslağına yazar. Yerel TinyASR partial/commit akışı yalnız eklentinin metin aralığını düzeltir. Durdurma metni göndermez; Türkçe/Azerice paket otomatik hazırlanır.",
+    "detail": "docs/DETAIL.md"
+  }
+}

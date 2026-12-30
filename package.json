@@ -1,0 +1,87 @@
+{
+  "name": "dsh-tinyasr-live",
+  "version": "1.0.0",
+  "description": "TinyASR Live Dictation for DeepSeek Harness: local speech recognition with a dedicated microphone button and live text written directly into the composer draft.",
+  "license": "GPL-3.0-or-later",
+  "author": "Yasin Bulut",
+  "homepage": "https://github.com/ysnbulut/dsh-tinyasr-live#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ysnbulut/dsh-tinyasr-live.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ysnbulut/dsh-tinyasr-live/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/voice-ui.client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/voice-ui.client.js",
+    "src/live-audio.js",
+    "src/live-draft.js",
+    "src/native-client.js",
+    "src/native-host.js",
+    "src/native-session.js",
+    "src/native-worker.js",
+    "src/packs.js",
+    "src/provider.js",
+    "src/voice-ui.client.js",
+    "src/worker.js",
+    "models",
+    "runtime",
+    "packs.json",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "LICENSE*",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/live-audio.test.mjs && node tests/live-draft.test.mjs && node --test tests/native-session.test.mjs && node tests/native-socket.test.mjs && node tests/native-host.test.mjs && node tests/client-live.test.mjs"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.4.0-rc.2"
+  },
+  "dependencies": {
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.4",
+    "zod": "4.6.6"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings-account"
+      ],
+      "platform": "web",
+      "external": [
+        "@deepseek-ai/dsh-api-gateway/client"
+      ]
+    }
+  }
+}

@@ -1,48 +1,80 @@
-# dsh-tinyasr-live
+# TinyASR Live Dictation for DeepSeek Harness
 
-Standalone local live dictation plugin for DeepSeek Harness 0.4.0-rc.2.
+A standalone dictation plugin for **DeepSeek Harness 0.4.0-rc.2**. It adds a **TinyASR Live / Canlı Dikte** microphone button to the composer and writes recognized speech into an empty composer draft while you speak.
 
-- One dedicated **TinyASR Live / Canlı Dikte** microphone button in the composer.
-- Live recognized text is written directly into the empty DSH composer draft.
-- Stop finalizes the text; it never sends the message automatically.
-- Local TinyASR WebAssembly recognition; audio is not uploaded or written to the session log.
-- Turkish/Azerbaijani pack (`tr-az`) is downloaded, SHA-256 verified and cached on first use.
-- Native TinyASR v10 streaming: one session per recording, incremental PCM, `partial`/`commit`/`replace` events.
+- Native TinyASR v10 streaming: incremental PCM and `partial` / `commit` / `replace` events.
+- Stop finalizes the transcript with `tinyasr_session_finish`; it does not retranscribe the whole recording and **does not send the message**.
+- Live writing changes only the plugin-owned composer span. User edits, caret movement, references, or attachments stop replacement to protect the draft.
+- Turkish (`tr`) and Azerbaijani (`az`) are supported by the default `tr-az` language pack. The plugin catalog also contains other packs.
+- Maximum recording duration: 600 seconds.
 
-## Install in DSH
+## Requirements
 
-Local directory (exact path on this machine):
+- DSH `0.4.0-rc.2`.
+- Git and network access for installation.
+- A browser with WebAssembly and microphone support.
+- **For remote `dsh web`: HTTPS (or a browser-trusted localhost address), microphone permission, and a reverse proxy that forwards WebSocket upgrades.**
 
-```text
-D:\instabox.sh\dsh-tinyasr-live
-```
+## Install from GitHub
 
-Open **Plugins → Add plugin** and select that directory. Install the published v1.0.0 commit from Git:
+Open **Plugins → Add plugin** and enter the pinned v1.0.0 source:
 
 ```text
 git+https://github.com/ysnbulut/dsh-tinyasr-live.git#609fcf90a01d0e316b6a139b69acfc97b4e33d1b
 ```
 
-Or add this plugin-market index in **Plugins → Discover**:
+### Install through Discover
 
-```text
-git+https://github.com/ysnbulut/dsh-tinyasr-live.git
-```
+1. In **Plugins**, enable **Custom plugin indexes** under **Experimental plugins** if it is not already enabled.
+2. Open **Discover → Add index source** and enter:
 
-The index selects the same pinned v1.0.0 commit. A release archive is also attached to **v1.0.0** on GitHub.
+   ```text
+   git+https://github.com/ysnbulut/dsh-tinyasr-live.git
+   ```
 
-**Install only this one plugin.** Do not enable another TinyASR/voice-input bundle at the same time: composer microphone slots and the speech Remote are shared.
+3. Select **TinyASR Live Dictation**, review the source in the confirmation dialog, and install **v1.0.0**.
 
-## Behavior and privacy
+The index is [index.json](index.json) and selects the same pinned commit. A prebuilt package is also available in the [v1.0.0 release](https://github.com/ysnbulut/dsh-tinyasr-live/releases/tag/v1.0.0). Download and extract `dsh-tinyasr-live-1.0.0.tgz`, then select the extracted package directory through **Plugins → Add plugin**.
 
-- Default language: Turkish (`tr`); default pack: Turkish/Azerbaijani (`tr-az`).
-- Native `tinyasr_session_push` produces partial and committed events; Stop uses `tinyasr_session_finish` instead of retranscribing the whole file.
-- Live replacement starts only in an empty plain-text draft and changes only the plugin-owned `TokenSpan`. It uses `insertText`, never whole-draft replacement. User edits, caret movement, references, or attachments stop replacement to protect the draft.
-- Recording stops after at most 600 seconds. Stop finalizes the text; nothing is sent automatically.
-- The first use downloads the roughly 31 MB `tr-az` pack from Hugging Face or HF-Mirror, verifies its exact size and SHA-256, and caches it under `$DSH_HOME/cache/tinyasr-voice/packs`, shared with other TinyASR editions. Later recognition works offline.
-- Microphone PCM is processed on the DSH host through its authenticated local WebSocket. Recognition makes no audio uploads and does not write audio to the session log. Only the initial model-pack download uses the network.
+**Install only one dictation plugin.** Do not enable another TinyASR or voice-input bundle at the same time: composer microphone slots and speech services are shared.
+
+## Use on DSH Desktop
+
+1. Open **Plugins → TinyASR Live Dictation**.
+2. Set **Recognition service** to **TinyASR Live (local)** and **Language** to **Turkish** (or another installed pack language).
+3. On first use, DSH downloads the selected language pack (approximately 31 MB for `tr-az`), verifies its size and SHA-256, and stores it in the DSH cache. Later recognition can run without downloading the pack again.
+4. Return to an empty composer, click **TinyASR Live**, allow microphone access, and speak.
+5. Click **Stop**. The transcript remains in the draft; nothing is sent automatically.
+
+## Use on a remote `dsh web` server
+
+The browser and the DSH Host have different roles:
+
+- The **browser captures the microphone** on your computer.
+- PCM audio is sent over the authenticated WebSocket `/api/tinyasr-live` to the **DSH Host**.
+- TinyASR recognition runs on the **server/Host**, and recognized text returns to the browser composer.
+
+Therefore, remote dictation requires all of the following:
+
+1. Open DSH through **HTTPS**. Browser microphone capture normally requires a secure context; plain HTTP on a remote address is not sufficient. localhost is treated differently by browsers.
+2. Allow microphone access in both the browser and the client operating system. The microphone must exist on the **client**, not only on the server.
+3. Configure the reverse proxy to forward **all DSH WebSocket upgrades**, including `/api/tinyasr-live`, with the `Upgrade` and `Connection` headers intact.
+4. Preserve the browser-facing `Host`, apply DSH's required mount-prefix/cookie rules, and start DSH with the appropriate `--public-url` and `--trusted-host` values.
+5. Ensure the DSH Host can download the selected language pack and has enough CPU/RAM for TinyASR.
+
+See DSH's [public deployment guide](https://deepseek-harness.github.io/deepseek-harness/en/guide/public-deployments) for proxy, TLS, Host/Origin, and cookie requirements. If installation succeeds but dictation does not start, check the browser console/network panel for microphone permission errors or a failed `wss://.../api/tinyasr-live` connection.
+
+## Network and privacy
+
+- Microphone audio does not go to TinyASR's authors or to a third-party speech service.
+- On DSH Desktop, audio is captured and recognized locally.
+- On remote `dsh web`, **microphone PCM travels from your browser to your DSH server** for recognition. Use HTTPS and only connect to a DSH deployment you trust.
+- The plugin does not intentionally write microphone audio to the DSH session log.
+- Initial language-pack downloads use Hugging Face or HF-Mirror. No LLM post-correction is performed by this version.
 
 ## Build and test
+
+Requirements: Node.js 22 or newer.
 
 ```sh
 npm install
@@ -50,8 +82,17 @@ npm run build
 npm test
 ```
 
-## Source and licenses
+The integration test uses the real `tr-az` pack when it is present in the default DSH cache. Set `TINYASR_PACK_CACHE_DIR` to use another cache; without the pack, that test reports `SKIP`.
 
-TinyASR runtime/models: https://github.com/dkaraush/tinyasr and https://huggingface.co/TelegramMessenger/TinyASR
+## Verification status
 
-Provider/pack implementation derives from https://github.com/rumoz/dsh-tinyasr-voice (GPL-3.0-or-later). DSH client protocol artifacts derive from DeepSeek Harness (MIT); see `THIRD_PARTY_NOTICES.md` and bundled license files.
+Version 1.0.0 passed its automated tests and a clean-clone build/test of the published tag. Desktop microphone dictation and the service selector were exercised locally. **Installation and microphone/WebSocket behavior on a separate remote `dsh web` deployment have not been verified by the publisher.**
+
+## Sources and licenses
+
+- TinyASR: https://github.com/dkaraush/tinyasr
+- Language models: https://huggingface.co/TelegramMessenger/TinyASR
+- Derived provider/pack integration: https://github.com/rumoz/dsh-tinyasr-voice
+- DSH: https://github.com/deepseek-ai/deepseek-harness
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the bundled license files. This package is distributed under **GPL-3.0-or-later**.
